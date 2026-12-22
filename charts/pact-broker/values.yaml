@@ -431,6 +431,24 @@ ingress:
     # -- ingress.tls.secretName The name to which the TLS Secret will be called
     secretName: ""
 
+# Gateway API parameters
+httpRoute:
+  # -- httpRoute.enabled Enable the creation of a Gateway API HTTPRoute resource (requires the Gateway API CRDs)
+  enabled: false
+
+  # -- httpRoute.annotations Additional annotations for the HTTPRoute resource
+  annotations: {}
+
+  # -- httpRoute.parentRefs Gateways the route attaches to (required when enabled), e.g. `[{name: my-gateway, namespace: gateway-system}]`
+  parentRefs: []
+
+  # -- httpRoute.hostnames Hostnames the route matches. Empty matches all hostnames of the parent Gateway listener.
+  hostnames: []
+
+  # -- httpRoute.rules Custom HTTPRoute rules, rendered as-is (supports templates) and replacing the default
+  # `PathPrefix /` rule to the chart Service. You must provide `backendRefs` yourself.
+  rules: []
+
 # Database configuration
 # Note: As of v4.0.0, only external databases are supported. The bundled PostgreSQL subchart has been removed.
 # You must provide your own PostgreSQL instance (cloud-managed, self-hosted, or via an operator).
