@@ -32,6 +32,17 @@
       ],
       "datasourceTemplate": "docker",
       "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "description": "Update Gateway API CRDs version installed in the CI workflow",
+      "managerFilePatterns": [
+        "\\.github/workflows/test\\.ya?ml"
+      ],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>kubernetes-sigs/gateway-api)/releases/download/(?<currentValue>v[^/\\s]+)/"
+      ],
+      "datasourceTemplate": "github-releases"
     }
   ]
 }
