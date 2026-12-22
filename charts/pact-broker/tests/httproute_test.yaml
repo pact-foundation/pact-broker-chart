@@ -1,0 +1,81 @@
+suite: pact broker httproute
+templates:
+  - httproute.yaml
+release:
+  name: pact-broker
+  namespace: pact-broker-system
+tests:
+  - it: does not render by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: renders an HTTPRoute to the service
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: my-gateway
+          namespace: gateway-system
+      httpRoute.hostnames:
+        - broker.example.com
+      service.ports.http: 8080
+    asserts:
+      - isKind:
+          of: HTTPRoute
+      - equal:
+          path: metadata.name
+          value: pact-broker
+      - equal:
+          path: spec.parentRefs[0].name
+          value: my-gateway
+      - equal:
+          path: spec.hostnames
+          value:
+            - broker.example.com
+      - equal:
+          path: spec.rules[0].backendRefs[0]
+          value:
+            name: pact-broker
+            port: 8080
+
+  - it: omits hostnames when none are set
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: my-gateway
+    asserts:
+      - notExists:
+          path: spec.hostnames
+
+  - it: replaces the default rule with custom rules and renders templates in them
+    set:
+      httpRoute.enabled: true
+      httpRoute.parentRefs:
+        - name: my-gateway
+      httpRoute.rules:
+        - matches:
+            - path:
+                type: PathPrefix
+                value: /api
+          filters:
+            - type: RequestHeaderModifier
+              requestHeaderModifier:
+                set:
+                  - name: X-Release
+                    value: "{{ .Release.Name }}"
+          backendRefs:
+            - name: '{{ include "common.names.fullname" . }}'
+              port: 80
+    asserts:
+      - lengthEqual:
+          path: spec.rules
+          count: 1
+      - equal:
+          path: spec.rules[0].matches[0].path.value
+          value: /api
+      - equal:
+          path: spec.rules[0].filters[0].requestHeaderModifier.set[0].value
+          value: pact-broker
+      - equal:
+          path: spec.rules[0].backendRefs[0].name
+          value: pact-broker
