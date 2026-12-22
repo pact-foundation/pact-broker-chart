@@ -1,6 +1,6 @@
 # pact-broker
 
-![Version: 6.6.0](https://img.shields.io/badge/Version-6.6.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.124.0](https://img.shields.io/badge/AppVersion-2.124.0-informational?style=flat-square)
+![Version: 6.7.0](https://img.shields.io/badge/Version-6.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.124.0](https://img.shields.io/badge/AppVersion-2.124.0-informational?style=flat-square)
 
 The Pact Broker is an application for sharing for Pact contracts and verification results.
 
@@ -161,6 +161,11 @@ helm upgrade -i <release_name> oci://ghcr.io/pact-foundation/pact-broker-chart/p
 | database.databaseName | External database name | string | `""` |
 | database.host | Database host | string | `""` |
 | database.port | Database port number | string | `""` |
+| httpRoute.annotations | httpRoute.annotations Additional annotations for the HTTPRoute resource | object | `{}` |
+| httpRoute.enabled | httpRoute.enabled Enable the creation of a Gateway API HTTPRoute resource (requires the Gateway API CRDs) | bool | `false` |
+| httpRoute.hostnames | httpRoute.hostnames Hostnames the route matches. Empty matches all hostnames of the parent Gateway listener. | list | `[]` |
+| httpRoute.parentRefs | httpRoute.parentRefs Gateways the route attaches to (required when enabled), e.g. `[{name: my-gateway, namespace: gateway-system}]` | list | `[]` |
+| httpRoute.rules | httpRoute.rules Custom HTTPRoute rules, rendered as-is (supports templates) and replacing the default `PathPrefix /` rule to the chart Service. You must provide `backendRefs` yourself. | list | `[]` |
 | ingress.annotations | ingress.annotations Additional annotations for the Ingress resource | object | `{}` |
 | ingress.className | ingress.className Name of the IngressClass cluster resource which defines which controller will implement the resource (e.g nginx) | string | `""` |
 | ingress.enabled | ingress.enabled Enable the creation of the ingress resource | bool | `true` |
