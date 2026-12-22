@@ -3,6 +3,25 @@ entries:
   pact-broker:
   - apiVersion: v2
     appVersion: 2.124.0
+    created: "2026-12-22T17:18:27.574191422Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.41.0
+    description: The Pact Broker is an application for sharing for Pact contracts
+      and verification results.
+    digest: 090f9f4308613469e025ff676a9b3536188140201984200e5c9698e7c7f36e19
+    name: pact-broker
+    sources:
+    - https://github.com/pact-foundation/pact_broker
+    type: application
+    urls:
+    - https://github.com/pact-foundation/pact-broker-chart/releases/download/pact-broker-6.7.0/pact-broker-6.7.0.tgz
+    version: 6.7.0
+  - apiVersion: v2
+    appVersion: 2.124.0
     created: "2026-11-24T14:07:13.341796707Z"
     dependencies:
     - name: common
@@ -1557,4 +1576,4 @@ entries:
     urls:
     - https://github.com/ChrisJBurns/pact-broker-chart/releases/download/pact-broker-0.0.1/pact-broker-0.0.1.tgz
     version: 0.0.1
-generated: "2026-11-24T14:07:13.341915124Z"
+generated: "2026-12-22T17:18:27.574288377Z"
